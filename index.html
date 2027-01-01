@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تطبيق الحضور</title>
 <meta name="apple-mobile-web-app-title" content="تطبيق الحضور">
-<meta name="theme-color" content="#0F5D45">
+<meta name="theme-color" content="#024B96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -35,30 +35,32 @@
 })();
 </script>
 <style>
+  /* DESIGN pro-app-skills v1 | identity=MoE portal blue #024B96, same as the attendance app | refine: colours and phone overflow only */
   :root { color-scheme: light; }
-  html, body { margin: 0; min-height: 100%; background: #F3F6F4; color: #14261F; font: 17px/1.75 -apple-system, system-ui, "Segoe UI", Tahoma, sans-serif; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #F4F7FB; color: #14202E; font: 17px/1.75 -apple-system, system-ui, "Segoe UI", Tahoma, sans-serif; }
   .wrap { max-width: 440px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 22px 40px; text-align: center; }
-  .ic { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 6px 22px rgba(15, 93, 69, .28); }
-  h1 { font-size: 23px; color: #0F5D45; margin: 16px 0 4px; }
-  .sub { color: #5B6E66; margin: 0 0 18px; }
-  ol { text-align: right; background: #fff; border: 1.5px solid #D7E0DB; border-radius: 16px; padding: 14px 40px 14px 16px; margin: 0 0 14px; }
-  li { margin: 6px 0; } b { color: #0F5D45; }
+  .ic { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 6px 22px rgba(2, 75, 150, .28); }
+  h1 { font-size: 23px; color: #024B96; margin: 16px 0 4px; }
+  .sub { color: #52606F; margin: 0 0 18px; }
+  ol { text-align: start; background: #fff; border: 1.5px solid #D9E0EA; border-radius: 16px; padding: 14px 16px; padding-inline-start: 40px; margin: 0 0 14px; }
+  li { margin: 6px 0; } b { color: #024B96; }
   .warn { background: #FFF4E5; border: 1.5px solid #F2C38A; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: 15.5px; }
-  .note { color: #5B6E66; font-size: 15px; margin: 0 0 18px; }
-  .btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px; font: inherit; font-weight: 700; background: #0F5D45; color: #fff; text-decoration: none; }
-  .splash { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #5B6E66; }
+  .note { color: #52606F; font-size: 15px; margin: 0 0 18px; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px; font: inherit; font-weight: 700; background: #024B96; color: #fff; text-decoration: none; }
+  .splash { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #52606F; }
 </style>
 </head>
 <body>
-<div class="wrap" id="root"><div class="splash"><img class="ic" src="apple-touch-icon.png" alt=""><div>جارٍ فتح التطبيق…</div></div></div>
+<div class="wrap" id="root"><div class="splash"><img class="ic" src="apple-touch-icon.png" width="104" height="104" alt=""><div>جارٍ فتح التطبيق…</div></div></div>
 <script>
 (function () {
   var root = document.getElementById('root'), A = window.__ADD;
-  if (window.__BAD) { root.innerHTML = '<div class="splash"><img class="ic" src="apple-touch-icon.png" alt=""><div>الرابط غير مكتمل. افتحه من التطبيق كما هو.</div></div>'; return; }
+  if (window.__BAD) { root.innerHTML = '<div class="splash"><img class="ic" src="apple-touch-icon.png" width="104" height="104" alt=""><div>الرابط غير مكتمل. افتحه من التطبيق كما هو.</div></div>'; return; }
   if (!A) return;                                                           // يجري الانتقال إلى التطبيق
   var ios = '<ol><li>زر <b>المشاركة</b> أسفل الشاشة (مربع يخرج منه سهم).</li><li>ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>ثم <b>«إضافة»</b>.</li></ol>';
   var and = '<ol><li>زر <b>القائمة ⋮</b> أعلى الشاشة.</li><li>ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>ثم <b>«إضافة»</b>.</li></ol>';
-  root.innerHTML = '<img class="ic" src="apple-touch-icon.png" alt="أيقونة التطبيق">' +
+  root.innerHTML = '<img class="ic" src="apple-touch-icon.png" width="104" height="104" alt="أيقونة التطبيق">' +
     '<h1>' + A.name + '</h1><p class="sub">إضافة الأيقونة بشعار السلطنة إلى الشاشة الرئيسية</p>' +
     (A.inApp ? '<div class="warn">هذه الصفحة مفتوحة داخل تطبيق آخر. افتحها في ' + (A.ios ? 'Safari' : 'Chrome') + ' أولًا.</div>' : '') +
     (A.android && !A.ios ? and : A.ios ? ios : ios + and) +
